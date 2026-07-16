@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Download and watch Telegram channel video lectures with organized PDF materials in a beautiful interface.">
+    <title>Telegram Lecture Viewer</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+</head>
+<body>
+    <div class="app-container">
+
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Telegram Lecture Downloader
+            </div>
+            <h1>Your Lectures, Beautifully Organized</h1>
+            <p>Paste a Telegram channel link to download and browse video lectures, notes, and PDFs — all in one place.</p>
+
+            <!-- Sync Form -->
+            <form class="sync-form" id="syncForm" onsubmit="return false;">
+                <div class="input-wrapper">
+                    <span class="input-icon">🔗</span>
+                    <input
+                        type="text"
+                        id="channelInput"
+                        placeholder="Paste Telegram channel link (e.g. https://t.me/channel)"
+                        value="https://t.me/%20B7xMyMOEAeU3NWNl"
+                        autocomplete="off"
+                    >
+                </div>
+                <button type="button" class="btn-sync" id="syncBtn" onclick="startSync()">
+                    <span class="btn-icon">⚡</span>
+                    <span>Sync Channel</span>
+                </button>
+            </form>
+
+            <!-- Progress Bar -->
+            <div class="progress-section" id="progressSection">
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="progress-info">
+                    <span class="progress-text" id="progressText">Preparing...</span>
+                    <span class="progress-percentage" id="progressPercent">0%</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar" id="statsBar" style="display: none;">
+            <div class="stat-item">
+                <span class="stat-icon">🎬</span>
+                <div>
+                    <div class="stat-value" id="statVideos">0</div>
+                    <div class="stat-label">Videos</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">📄</span>
+                <div>
+                    <div class="stat-value" id="statDocs">0</div>
+                    <div class="stat-label">Documents</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">📚</span>
+                <div>
+                    <div class="stat-value" id="statTotal">0</div>
+                    <div class="stat-label">Total Entries</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toolbar: Search & Filters -->
+        <div class="toolbar" id="toolbar" style="display: none;">
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input
+                    type="text"
+                    class="search-input"
+                    id="searchInput"
+                    placeholder="Search lectures by title or description..."
+                    oninput="filterLectures()"
+                >
+            </div>
+            <button class="filter-btn" id="filterAll" onclick="setFilter('all')">
+                All <span class="filter-count" id="countAll">0</span>
+            </button>
+            <button class="filter-btn" id="filterVideo" onclick="setFilter('video')">
+                🎬 Videos <span class="filter-count" id="countVideos">0</span>
+            </button>
+            <button class="filter-btn" id="filterPdf" onclick="setFilter('pdf')">
+                📄 PDFs <span class="filter-count" id="countPdfs">0</span>
+            </button>
+        </div>
+
+        <!-- Lectures Grid -->
+        <section class="lectures-section" id="lecturesSection">
+            <div class="lecture-grid" id="lectureGrid">
+                <!-- Cards injected by JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">📺</div>
+                <h3>No lectures yet</h3>
+                <p>Paste a Telegram channel link above and click "Sync Channel" to download lectures.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Lecture Detail Modal -->
+    <div class="modal-overlay" id="modal" onclick="closeModalOnOverlay(event)">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title" id="modalTitle">Lecture Title</span>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <!-- Video Player -->
+                <div class="video-container" id="videoContainer" style="display: none;">
+                    <video id="videoPlayer" controls preload="metadata">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+
+                <!-- Lecture Details -->
+                <div class="lecture-details">
+                    <div class="lecture-meta" id="lectureMeta"></div>
+                    <div class="lecture-full-description" id="lectureDescription"></div>
+                    <div class="attachments" id="attachments"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.env
+downloads/
+__pycache__/
+*.session
+*.pyc
+*.pyo
+.venv/
+venv/
+node_modules/
